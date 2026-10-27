@@ -297,7 +297,7 @@ backend hands live access to a frontend, so the browser never sees your API key:
 
 ```go
 token, err := client.MintConnectToken(ctx)
-// browser: new WebSocket(`wss://api.goal-api.com/v1/ws?wsToken=${token.Token}`)
+// browser: new WebSocket(`wss://api.goal-api.com/ws?wsToken=${token.Token}`)
 ```
 
 Single-use, consumed on first connect.
