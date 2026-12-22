@@ -212,6 +212,9 @@ Rate limited by IP at 60/min, with the draft-standard `RateLimit-*` headers rath
 The four betting sub-resources accept either a GOAL fixture id or the provider's
 `matchApiId`.
 
+`missingPlayers` in the lineups response is always an empty array. The API carries no
+injury, suspension or availability data. The field stays for compatibility.
+
 #### The match clock
 
 Every fixture row carries the clock as five fields (since 2026-09-11; rows last synced
@@ -315,7 +318,7 @@ leagues. Those return `404 STANDINGS_NOT_FOUND` even when the base table has row
 | `news.get(id)` | `GET /news/{id}` | — |
 
 `from`/`to` filter on `publishedAt`, and `to` covers the whole of that day. Sort is
-`publishedAt` descending; retention is 30 days.
+`publishedAt` descending. The archive starts on 2026-07-24 and articles are not expired.
 
 `teamId`/`leagueId`/`matchId` are in the **same id space** as `/teams`, `/leagues` and
 `/fixtures` — an id taken from an article can be used against those endpoints directly,
